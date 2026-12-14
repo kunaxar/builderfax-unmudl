@@ -3,7 +3,7 @@ html,body{margin:0;height:100%;background:#E9EBEF;font-family:Inter,system-ui,-a
 button{font-family:inherit;color:inherit}
 .app{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;margin:0 auto;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:500px){.app{box-shadow:0 0 40px rgba(0,0,0,.12)}}
-.screen{flex:1;overflow-y:auto;position:relative;background:#fff}
+.screen{flex:1;overflow-y:auto;position:relative;background:#fff;padding-bottom:8px}
 .hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff}
 .av{width:40px;height:40px;border-radius:50%;background:#F1F2F4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:#4A5068;flex:none}
 .hi{font-size:16px;font-weight:600;flex:1}
