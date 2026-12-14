@@ -1,22 +1,25 @@
 function mountSteps(steps, jump) {
   var css = document.createElement('style');
-  css.textContent = '#wt{position:fixed;left:0;top:0;bottom:0;width:236px;background:#17181C;color:#E7E8EC;z-index:2147483000;font-family:Inter,Figtree,system-ui,sans-serif;font-size:13px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s}'+
-  '#wt.open{transform:none}#wt .h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9DA1AD}'+
-  '#wt .h button{background:none;border:0;color:#9DA1AD;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}'+
-  '#wt ol{list-style:none;margin:0;padding:4px 8px 16px;overflow:auto}#wt li{margin:0}'+
-  '#wt li button{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;line-height:18px}'+
-  '#wt li button:hover{background:#25272D}#wt li.on button{background:#2E3038;color:#fff}'+
-  '#wt li i{flex:none;width:20px;height:20px;border-radius:50%;background:#33363F;color:#C9CCD6;font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-1px}'+
-  '#wt li.on i{background:#fff;color:#17181C}'+
-  '#wtb{position:fixed;left:0;bottom:80px;z-index:19;background:#17181C;color:#fff;border:0;border-radius:0 8px 8px 0;padding:10px 12px;font:600 12px Inter,Figtree,system-ui,sans-serif;cursor:pointer;display:none}'+
-  'body.wt-pad{padding-left:236px}@media(max-width:760px){#wt{width:220px}body.wt-pad{padding-left:0}}';
+  css.textContent = '#wt{position:fixed;left:0;top:0;bottom:0;width:248px;background:#FFFFFF;border-right:1px solid #E4E7EC;z-index:60;font-family:Inter,Figtree,system-ui,sans-serif;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(16,24,40,.07)}'+
+  '#wt.open{transform:none}#wt .h{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 10px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280}'+
+  '#wt .h button{background:none;border:0;color:#6B7280;cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;border-radius:4px}'+
+  '#wt .h button:hover{background:#F0F1F4;color:#1B2133}'+
+  '#wt ol{list-style:none;margin:0;padding:4px 10px 16px;overflow:auto}#wt li{margin:0}'+
+  '#wt li button{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:#1B2133;font:inherit;font-size:13.5px;padding:9px 10px;border-radius:6px;cursor:pointer;line-height:19px}'+
+  '#wt li button:hover{background:#F0F1F4}#wt li.on button{background:#F0F1F4;color:#3F5F8A}'+
+  '#wt li i{flex:none;width:20px;height:20px;border-radius:50%;background:#EEF1F6;color:#3F5F8A;font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-1px}'+
+  '#wt li.on i{background:#3F5F8A;color:#fff}'+
+  '#wtb{position:fixed;left:20px;top:20px;z-index:19;background:#FFFFFF;color:#1B2133;border:1px solid #E4E7EC;border-radius:999px;padding:9px 14px;font:500 13px Inter,Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,40,.08);display:none}'+
+  '#wtb:hover{border-color:#C9D2E0;color:#3F5F8A}#wtb.show{display:block}'+
+  '@media(max-width:899px){#wtb.show{display:none}}'+
+  'body.wt-pad{padding-left:248px}@media(max-width:760px){#wt{width:236px}body.wt-pad{padding-left:0}}';
   document.head.appendChild(css);
   var p = document.createElement('div'); p.id = 'wt'; p.setAttribute('aria-label', 'Walkthrough steps');
   p.innerHTML = '<div class="h"><span>Walkthrough</span><button type="button" aria-label="Hide steps" data-c>&times;</button></div><ol>' +
     steps.map(function (s, i) { return '<li><button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + s + '</span></button></li>'; }).join('') + '</ol>';
   var b = document.createElement('button'); b.id = 'wtb'; b.type = 'button'; b.textContent = 'Steps';
   document.body.appendChild(p); document.body.appendChild(b);
-  function setOpen(o) { p.classList.toggle('open', o); document.body.classList.toggle('wt-pad', o); b.style.display = o ? 'none' : 'block'; }
+  function setOpen(o) { p.classList.toggle('open', o); document.body.classList.toggle('wt-pad', o); b.classList.toggle('show', !o); }
   p.addEventListener('click', function (e) {
     if (e.target.closest('[data-c]')) { setOpen(false); return; }
     var x = e.target.closest('[data-i]'); if (!x) return;
