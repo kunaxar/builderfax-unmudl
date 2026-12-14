@@ -103,3 +103,30 @@ label.f{display:block;font-size:14px;color:#4A5068;margin:14px 0 6px}
 .bigok{width:68px;height:68px;border-radius:50%;background:#ECFDF3;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
 .umlogo{font-weight:800;font-size:26px;letter-spacing:-.6px;color:#4E2A6E;display:inline-flex;align-items:center;gap:2px}
 .umlogo i{display:block;width:15px;height:3px;background:#E8771E;margin:6px 0 0 4px}
+
+/* jobs section */
+.jcard{background:#fff;border:1px solid #E7E9EE;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.jtop{display:flex;gap:12px;align-items:center}
+.jlogo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.jlogo svg{width:26px;height:26px}
+.jco{font-size:14px;font-weight:600;color:#1B2133;line-height:1.25}
+.jloc{font-size:13px;color:#6B7280;margin-top:2px}
+.jbm{margin-left:auto;color:#6B7280;background:none;border:0;padding:2px;cursor:pointer;display:flex}
+.jtitle{font-size:17px;font-weight:600;color:#1B2133;margin:12px 0 0;line-height:1.3}
+.jfacts{display:flex;margin-top:12px;padding-top:10px;border-top:1px dashed #E4E7EC}
+.jf{padding:0 12px;border-left:1px solid #E9EBEF;font-size:10.5px;letter-spacing:.05em;color:#6B7280;font-weight:600}
+.jf:first-child{padding-left:0;border:0}
+.jf b{display:block;font-size:14px;font-weight:600;color:#141416;letter-spacing:0;margin-top:3px;white-space:nowrap}
+.jfoot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.jsrc{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.s-ct{background:#E8F0F8;color:#123B63}
+.s-bf{background:#FFEDE6;color:#B2421C}
+.s-un{background:#EEE8F3;color:#4E2A6E}
+.jmatch{font-size:12px;font-weight:600;color:#067647}
+.jmatch.no{color:#B54708}
+.jposted{font-size:12px;color:#98A2B3;margin-left:auto}
+.syncbar{display:flex;gap:8px;align-items:flex-start;margin:0 16px 12px;padding:10px 12px;background:#F7F5FA;border:1px solid #EAE4F1;border-radius:12px;font-size:12.5px;color:#4A5068;line-height:1.4}
+.syncbar svg{flex:none;margin-top:1px;color:#4E2A6E}
+.syncbar b{color:#4E2A6E;font-weight:600}
+.fromum{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#4E2A6E;background:#EEE8F3;border-radius:6px;padding:2px 7px;margin-top:6px}
+.pills.wrap{flex-wrap:wrap;overflow:visible;padding-bottom:6px}
