@@ -8,7 +8,7 @@ function mountSteps(steps, jump) {
   '#wt li button:hover{background:#25272D}#wt li.on button{background:#2E3038;color:#fff}'+
   '#wt li i{flex:none;width:20px;height:20px;border-radius:50%;background:#33363F;color:#C9CCD6;font-style:normal;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-1px}'+
   '#wt li.on i{background:#fff;color:#17181C}'+
-  '#wtb{position:fixed;left:0;top:96px;z-index:2147483000;background:#17181C;color:#fff;border:0;border-radius:0 8px 8px 0;padding:10px 12px;font:600 12px Inter,Figtree,system-ui,sans-serif;cursor:pointer;display:none}'+
+  '#wtb{position:fixed;left:0;bottom:80px;z-index:19;background:#17181C;color:#fff;border:0;border-radius:0 8px 8px 0;padding:10px 12px;font:600 12px Inter,Figtree,system-ui,sans-serif;cursor:pointer;display:none}'+
   'body.wt-pad{padding-left:236px}@media(max-width:760px){#wt{width:220px}body.wt-pad{padding-left:0}}';
   document.head.appendChild(css);
   var p = document.createElement('div'); p.id = 'wt'; p.setAttribute('aria-label', 'Walkthrough steps');
@@ -79,18 +79,37 @@ function mountSteps(steps, jump) {
     { id: 'nims', type: 'Certificate', name: 'NIMS Industrial Technology Maintenance L1', sub: 'Credential', iss: 'National Institute for Metalworking Skills', issued: '04/30/2023', exp: '', um: 1 }
   ];
   var JOBS = [
-    { id: 'kia', title: 'Industrial Maintenance Technician', co: 'Kia Motors Manufacturing Georgia', loc: 'West Point, GA', type: 'Full time', shift: 'Rotating 12-hour shifts', open: 3, need: ['nfpa', 'plc'], pref: 'Siemens S7 / TIA Portal', about: 'Diagnose and repair PLC-controlled equipment, robots, conveyors, presses and welding systems. Perform preventive and predictive maintenance and record all work in the CMMS. Follow lockout/tagout and NFPA 70E procedures on every job.' },
-    { id: 'lake', title: 'Robotics Maintenance Technician', co: 'Lakeshore Automotive Seating', loc: 'LaGrange, GA', type: 'Full time', shift: 'Permanent night shift', open: 2, need: ['fanuc', 'nfpa', 'osha30'], about: 'Keep 40+ FANUC and Yaskawa robots running across seat-frame welding and assembly lines. You are the first responder for robot faults on nights and help the day crew plan preventive maintenance.' },
-    { id: 'peach', title: 'Maintenance Technician', co: 'Peachtree Foods Packaging', loc: 'Newnan, GA', type: 'Full time', shift: 'Day shift, 7 AM to 3:30 PM', open: 1, need: ['epa'], about: 'Keep high-speed fillers, cartoners and palletizers running on a food packaging floor. Mechanical, electrical and refrigeration repairs as part of a small multi-craft team.' },
-    { id: 'river', title: 'Electro-Mechanical Technician', co: 'Riverbend Logistics', loc: 'Union City, GA', type: 'Full time', shift: 'Weekend, Fri to Sun 12-hour', open: 2, need: ['nfpa', 'osha30'], about: 'Support 12 miles of conveyor and high-speed sortation in a large Southeast fulfillment center. Diagnose electrical and mechanical faults fast to keep orders moving on peak weekends.' }
+    { id: 'ctpipe', src: 'ct', title: 'Pipefitting Crew Lead', co: 'Delta Pipefitters Shop 114', loc: 'Lake Charles, LA', mode: 'On-Site', pay: '$46 / hr', per: '$175 / day', type: 'Contract', shift: '8 hrs x 6 days', open: 4, posted: 'Posted today', need: ['osha30', 'nims'], pref: '', about: 'Delta Pipefitters Shop 114 is hiring for 4 positions on an industrial plant project in Lake Charles, LA. Work starts November 9, 2026. Fabricate and install process and mechanical pipe from isometrics, hydro-test and turn over spools with the paperwork complete, and keep the pipefitting scope on programme alongside the other trades on site.' },
+    { id: 'ctmill', src: 'ct', title: 'Journeyman Millwright', co: 'Quarry Ridge Aggregate', loc: 'Reno, NV', mode: 'On-Site', pay: '$33 - $40 / hr', per: '$180 / day', type: 'Temporary', shift: 'Rotating shifts', open: 2, posted: 'Posted 1d ago', need: ['osha30', 'nfpa'], pref: '', about: 'Install, align and rebuild crushers, screens and conveyors at an aggregate plant outside Reno. Millwright-level precision on rotating equipment, laser alignment and vibration checks, with travel and per diem for the length of the project.' },
+    { id: 'cthvac', src: 'ct', title: 'HVAC Installer', co: 'Harborline Mechanical', loc: 'Tacoma, WA', mode: 'On-Site', pay: '$34 - $40 / hr', per: '$125 / day', type: 'Full time', shift: 'Day shift, Mon to Fri', open: 3, posted: 'Posted 3d ago', need: ['epa', 'osha30'], pref: '', about: 'Install rooftop units, split systems and ductwork on commercial buildings across the Puget Sound area. EPA 608 certification is required for refrigerant work, and the crew runs a strict safety programme on every site.' },
+    { id: 'bfxmaint', src: 'bf', title: 'Maintenance Technician II', co: 'Southern Polymer Components', loc: 'LaGrange, GA', mode: 'On-Site', pay: '$28 - $32 / hr', per: '', type: 'Full time', shift: 'Rotating 12-hour shifts', open: 2, posted: 'Posted 2d ago', need: ['nfpa', 'plc', 'osha30'], pref: 'Siemens S7 / TIA Portal', about: 'Keep injection moulding cells and automated assembly lines running on a three-shift moulding floor. You will troubleshoot PLC-controlled equipment, hydraulics and 480V systems, support the robotic cells and record all work in the CMMS.' },
+    { id: 'bfxelec', src: 'bf', title: 'Industrial Electrician', co: 'Southline Constructors', loc: 'Columbus, GA', mode: 'On-Site', pay: '$34 - $41 / hr', per: '$95 / day', type: 'Contract', shift: '10 hrs x 5 days', open: 5, posted: 'Posted 4d ago', need: ['nfpa', 'osha30'], pref: '', about: 'Rough-in and terminate power and controls on a greenfield distribution centre. Conduit, cable tray, panel builds and motor connections, with NFPA 70E practice on every task and a per diem for electricians travelling in.' },
+    { id: 'kia', src: 'un', title: 'Industrial Maintenance Technician', co: 'Kia Motors Manufacturing Georgia', loc: 'West Point, GA', mode: 'On-Site', pay: '$30 - $34 / hr', per: '', type: 'Full time', shift: 'Rotating 12-hour shifts', open: 3, posted: 'Posted 5d ago', need: ['nfpa', 'plc'], pref: 'Siemens S7 / TIA Portal', about: 'Diagnose and repair PLC-controlled equipment, robots, conveyors, presses and welding systems. Perform preventive and predictive maintenance and record all work in the CMMS. Follow lockout/tagout and NFPA 70E procedures on every job.' },
+    { id: 'lake', src: 'un', title: 'Robotics Maintenance Technician', co: 'Lakeshore Automotive Seating', loc: 'LaGrange, GA', mode: 'On-Site', pay: '$29 - $33 / hr', per: '', type: 'Full time', shift: 'Permanent night shift', open: 2, posted: 'Posted 1w ago', need: ['fanuc', 'nfpa', 'osha30'], pref: '', about: 'Keep 40+ FANUC and Yaskawa robots running across seat-frame welding and assembly lines. You are the first responder for robot faults on nights and help the day crew plan preventive maintenance.' },
+    { id: 'peach', src: 'un', title: 'Maintenance Technician', co: 'Peachtree Foods Packaging', loc: 'Newnan, GA', mode: 'On-Site', pay: '$26 - $29 / hr', per: '', type: 'Full time', shift: 'Day shift, 7 AM to 3:30 PM', open: 1, posted: 'Posted 1w ago', need: ['epa'], pref: '', about: 'Keep high-speed fillers, cartoners and palletizers running on a food packaging floor. Mechanical, electrical and refrigeration repairs as part of a small multi-craft team.' },
+    { id: 'river', src: 'un', title: 'Electro-Mechanical Technician', co: 'Riverbend Logistics', loc: 'Union City, GA', mode: 'On-Site', pay: '$27 - $31 / hr', per: '', type: 'Full time', shift: 'Weekend, Fri to Sun 12-hour', open: 2, posted: 'Posted 2w ago', need: ['nfpa', 'osha30'], pref: '', about: 'Support 12 miles of conveyor and high-speed sortation in a large Southeast fulfillment center. Diagnose electrical and mechanical faults fast to keep orders moving on peak weekends.' }
   ];
+  var LOGO = {
+    ctpipe: ['#123B63', '<path d="M4 20h16L12 5z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.6 15.6h6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'],
+    ctmill: ['#5B6472', '<rect x="4" y="6.5" width="16" height="3.4" rx="1.7" fill="#fff"/><rect x="4" y="12" width="12" height="3.4" rx="1.7" fill="#fff" opacity=".82"/><rect x="4" y="17.5" width="8" height="3.4" rx="1.7" fill="#fff" opacity=".62"/>'],
+    cthvac: ['#0E6E6E', '<path d="M3 14.5c3-4.5 6 4.5 9 0s6 4.5 9 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M3 8.5c3-4.5 6 4.5 9 0s6 4.5 9 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>'],
+    bfxmaint: ['#4B2E83', '<path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#fff"/>'],
+    bfxelec: ['#1F2937', '<path d="M6.5 5l6 7-6 7M13.5 5l6 7-6 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'],
+    kia: ['#BB162B', '<text x="12" y="16.8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#fff">K</text>'],
+    lake: ['#1D4ED8', '<rect x="6.5" y="4" width="11" height="9.5" rx="2" fill="#fff"/><rect x="4.5" y="14.5" width="15" height="4.5" rx="2" fill="#fff" opacity=".78"/>'],
+    peach: ['#0F7A4A', '<path d="M19.5 4.5C19.5 13 13 19.5 4.5 19.5 4.5 11 11 4.5 19.5 4.5z" fill="#fff"/>'],
+    river: ['#C2410C', '<path d="M4 12h11l-3-3M20 12H9l3 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>']
+  };
+  function logoTile(id, cls) { var l = LOGO[id] || ['#4A5068', '<circle cx="12" cy="12" r="5" fill="#fff"/>']; return '<div class="' + (cls || 'jlogo') + '" style="background:' + l[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + l[1] + '</svg></div>'; }
+  function srcLabel(s) { return s === 'ct' ? 'Construction Traveler' : s === 'bf' ? 'BuilderFax' : 'Unmudl'; }
+  function matchLine(j) { var n = j.need.filter(has).length; return '<span class="jmatch' + (n === j.need.length ? '' : ' no') + '">' + n + ' of ' + j.need.length + ' credentials</span>'; }
   var COURSE = { title: 'Siemens S7-1500 and TIA Portal Fundamentals', by: 'West Georgia Technical College', meta: '6 weeks, online. Industry credential on completion.' };
   var NEWS = [
     { t: 'Want Better Pay? Become a Certified Rigger', d: 'Sep 15', x: 'Rigging is one of the fastest ways for laborers to move into a higher-paying specialty, with NCCCO certification opening the door to crane and lift crews across the country.' },
     { t: '7 Certifications you need to get hired in 2026', d: 'Sep 15', x: 'What certifications do you need to get hired in 2026? Check out the list of 7 construction certifications you should have on your resume this year.' }
   ];
 
-  var st = { tab: 'cred', pill: 'all', screen: null, job: null, cred: null, imported: [], pick: UM.map(function (c) { return c.id; }), banner: true, drawer: false, sheet: null, toast: '', applied: [], share: true, consent: false, enrolled: false, epill: 'all' };
+  var st = { tab: 'cred', pill: 'all', screen: null, job: null, cred: null, imported: UM.map(function (c) { return c.id; }), banner: true, drawer: false, sheet: null, toast: '', applied: [], share: true, consent: false, cconsent: false, enrolled: false, epill: 'all', jpill: 'all' };
   var app = document.getElementById('app');
 
   function all() { return BASE.concat(UM.filter(function (c) { return st.imported.indexOf(c.id) > -1; })); }
@@ -108,7 +127,7 @@ function mountSteps(steps, jump) {
   function credCard(c) {
     var flag = c.um ? '<span class="cflag" style="color:#12B76A">' + ic('shield', 22) + '</span>' : (expired(c) ? '<span class="cflag" style="color:#EE3B30">' + ic('warn', 20) + '</span>' : '');
     var e = c.exp ? (expired(c) ? '<span class="exp">' + c.exp + ' ' + ic('warn', 13) + '</span>' : '<b>' + c.exp + '</b>') : '<b>No expiry</b>';
-    return '<div class="card" data-a="cred" data-id="' + c.id + '"><div class="crow"><div class="thumb">' + ic('award', 34, '#fff') + '</div><div class="cmeta"><div class="iss">' + c.iss + '</div><div class="ctitle">' + c.name + '</div><div class="csub">' + c.sub + '</div></div></div>' + flag +
+    return '<div class="card" data-a="cred" data-id="' + c.id + '"><div class="crow"><div class="thumb">' + ic('award', 34, '#fff') + '</div><div class="cmeta"><div class="iss">' + c.iss + '</div><div class="ctitle">' + c.name + '</div><div class="csub">' + c.sub + '</div>' + (c.um ? '<span class="fromum">' + ic('link', 12) + 'From Unmudl</span>' : '') + '</div></div>' + flag +
       '<div class="facts"><div class="fact">Type<b>' + c.type + '</b></div><div class="fact">Issued<b>' + c.issued + '</b></div><div class="fact">Expired' + (c.exp ? '' : '') + '<br>' + e + '</div></div></div>';
   }
 
@@ -117,9 +136,10 @@ function mountSteps(steps, jump) {
     var certs = list.filter(function (c) { return c.type === 'Certificate'; }), lic = list.filter(function (c) { return c.type === 'License'; });
     var shown = st.pill === 'cert' ? certs : st.pill === 'lic' ? lic : list;
     var h = hdr(bellMenu);
-    if (st.banner) {
-      var b = st.imported.length ? '' : '<div class="banner" data-a="connect"><b>Import from Unmudl ' + ic('chev', 16) + '</b><p>Bring in the verified training credentials you earned on Unmudl.</p><button class="x" data-a="dismiss">' + ic('x', 16) + '</button></div>';
-      h += b;
+    if (st.imported.length) {
+      h += '<div class="syncbar">' + ic('shield', 16) + '<span><b>Imported from Unmudl</b> on Oct 25, 2026: ' + UM.length + ' credentials, every one verified with the issuer. New credentials sync on their own.</span></div>';
+    } else if (st.banner) {
+      h += '<div class="banner" data-a="connect"><b>Connect Unmudl ' + ic('chev', 16) + '</b><p>One consent brings in every credential and your profile. Nothing to pick, nothing to type.</p><button class="x" data-a="dismiss">' + ic('x', 16) + '</button></div>';
     }
     h += '<div class="pills"><button class="pill ' + (st.pill === 'all' ? 'on' : '') + '" data-a="pill" data-id="all">All (' + list.length + ')</button><button class="pill ' + (st.pill === 'cert' ? 'on' : '') + '" data-a="pill" data-id="cert">Certificates (' + certs.length + ')</button><button class="pill ' + (st.pill === 'lic' ? 'on' : '') + '" data-a="pill" data-id="lic">Licenses (' + lic.length + ')</button></div>';
     h += '<div class="list">' + shown.map(credCard).join('') + '</div>';
@@ -143,16 +163,15 @@ function mountSteps(steps, jump) {
     return '<div class="post"><div class="ph"><div class="pav">BU</div><div><div class="pn">BUILDERFAX</div><div class="pd">' + n.d + '</div></div></div><div class="pt2">' + n.t + '</div><div class="pdsc">' + n.x.slice(0, 95) + '... <span class="more">more</span></div><div class="pimg" style="background:#E5E7EB"></div><div class="pfoot"><div class="l">' + ic('ext', 22) + 'Open Link</div>' + ic('bm', 22) + ic('share', 22) + '</div></div>';
   }
   function exploreTab() {
-    var p = ['all', 'job', 'course'], lab = { all: 'All', job: 'Jobs', course: 'Courses' };
+    var p = ['all', 'course'], lab = { all: 'All', course: 'Courses' };
     var h = hdr(bmBell) + '<div class="pills" style="padding-top:6px;padding-bottom:12px">' + p.map(function (k) { return '<button class="pill ' + (st.epill === k ? 'on' : '') + '" data-a="epill" data-id="' + k + '">' + lab[k] + '</button>'; }).join('') + '</div><div style="height:8px;background:#F0F1F4"></div>';
-    if (st.epill === 'all') h += jobPost(JOBS[0]) + coursePost() + jobPost(JOBS[1]) + newsPost(NEWS[0]) + newsPost(NEWS[1]);
-    if (st.epill === 'job') h += JOBS.map(jobPost).join('');
+    if (st.epill === 'all') h += coursePost() + newsPost(NEWS[0]) + newsPost(NEWS[1]);
     if (st.epill === 'course') h += coursePost();
     return '<div class="screen">' + h + '<div style="height:20px"></div></div>';
   }
   function profileTab() {
     var n = all().length;
-    return '<div class="screen"><div class="pt">Profile</div><div class="ring">RM<i>' + ic('edit', 18) + '</i></div><div style="text-align:center;font-size:24px;font-weight:600;color:#1B2133">Ryan Mitchell</div>' +
+    return '<div class="screen">' + (st.screen === 'profile' ? '<div class="top"><button class="circ" data-a="back">' + ic('back', 22) + '</button><div class="topt">Profile</div></div>' : '<div class="pt">Profile</div>') + '<div class="ring">RM<i>' + ic('edit', 18) + '</i></div><div style="text-align:center;font-size:24px;font-weight:600;color:#1B2133">Ryan Mitchell</div>' +
       '<div class="stats"><div><b>8<small style="font-size:16px;font-weight:500">yr</small></b>Work Experience</div><div><b>' + n + '</b>Credentials</div></div>' +
       '<div class="pad" style="display:flex;gap:10px;margin-bottom:18px"><button class="btn line" style="flex:1" data-a="noop">' + ic('share', 20) + ' &nbsp;Share Profile</button><button class="circ" style="border-radius:50%" data-a="noop">' + ic('qr', 22) + '</button></div>' +
       '<div style="height:8px;background:#F0F1F4"></div><div style="display:flex;justify-content:space-between;padding:20px 16px 8px;font-size:17px;font-weight:600"><span>Personal Details</span>' + ic('edit', 22) + '</div>' +
@@ -185,25 +204,45 @@ function mountSteps(steps, jump) {
       '<div style="height:24px"></div><button class="btn" data-a="back">Save</button><div style="height:24px"></div></div></div>';
   }
   function connectScreen() {
-    return '<div class="screen"><div class="top"><button class="ib" data-a="back">' + ic('back', 24) + '</button><div class="topt">Import from Unmudl</div></div><div class="pad"><div class="center"><div class="umlogo">unmudl<i></i></div><div style="font-size:22px;font-weight:700;margin:18px 0 6px;color:#1B2133">Connect your Unmudl account</div><div class="sub">Sign in to Unmudl to bring your verified credentials into BuilderFax.</div></div>' +
-      '<div class="card2" style="margin-top:20px"><div style="font-weight:600;font-size:15px;margin-bottom:6px">BuilderFax will receive</div>' + ['Your name and email', 'The credentials you choose to import', 'Course completions from Unmudl'].map(function (t) { return '<div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>' + t + '</div>'; }).join('') + '<div class="sub" style="margin-top:8px;font-size:13px">Credential IDs stay private. You can disconnect at any time in Settings.</div></div>' +
-      '<div style="height:12px"></div><button class="btn" data-a="pickgo">Continue with Unmudl</button></div></div>';
+    return '<div class="screen"><div class="top"><button class="ib" data-a="back">' + ic('back', 24) + '</button><div class="topt">Connect Unmudl</div></div><div class="pad"><div class="center"><div class="umlogo">unmudl<i></i></div><div style="font-size:22px;font-weight:700;margin:18px 0 6px;color:#1B2133">One consent, then it is done</div><div class="sub">You connect Unmudl once. Everything you have earned there comes across at the same moment, and anything new syncs as you earn it.</div></div>' +
+      '<div class="card2" style="margin-top:20px"><div style="font-weight:600;font-size:15px;margin-bottom:6px">BuilderFax receives, in one go</div>' +
+      ['Your name, email and phone number', 'All ' + UM.length + ' credentials, verified with the issuer', 'Your Unmudl profile: trade, skills, work history and courses'].map(function (t) { return '<div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>' + t + '</div>'; }).join('') +
+      '<div class="sub" style="margin-top:8px;font-size:13px">Credential IDs stay private. You can disconnect at any time in Settings.</div></div>' +
+      '<div class="ln" data-a="cctgl" style="border:0;align-items:flex-start"><div class="cb ' + (st.cconsent ? 'on' : '') + '">' + ic('check', 14, '#fff') + '</div><div class="csub" style="margin-top:0">I agree to share my Unmudl credentials and profile with BuilderFax, and I accept the Terms of Use and the Privacy Policy.</div></div>' +
+      '<div style="height:8px"></div><button class="btn" data-a="doconnect" ' + (st.cconsent ? '' : 'disabled') + '>Connect and import everything</button><div style="height:24px"></div></div></div>';
   }
-  function pickScreen() {
-    return '<div class="screen"><div class="top"><button class="ib" data-a="back">' + ic('back', 24) + '</button><div class="topt">Select credentials</div></div><div class="pad"><div class="sub" style="margin-bottom:6px">' + UM.length + ' verified credentials found on your Unmudl account.</div>' +
-      UM.map(function (c) { var on = st.pick.indexOf(c.id) > -1; return '<div class="ln" data-a="tgl" data-id="' + c.id + '"><div class="cb ' + (on ? 'on' : '') + '">' + ic('check', 14, '#fff') + '</div><div><div style="font-weight:600;font-size:15px;color:#1B2133">' + c.name + '</div><div class="csub">' + c.iss + '</div></div></div>'; }).join('') +
-      '<div style="height:20px"></div><button class="btn" data-a="doimport" ' + (st.pick.length ? '' : 'disabled') + '>Import ' + st.pick.length + ' credentials</button><div style="height:24px"></div></div></div>';
+  function jobCard(j) {
+    return '<div class="jcard" data-a="job" data-id="' + j.id + '"><div class="jtop">' + logoTile(j.id) +
+      '<div style="flex:1;min-width:0"><div class="jco">' + j.co + '</div><div class="jloc">' + j.loc + ' &bull; ' + j.mode + '</div></div>' +
+      '<button class="jbm" data-a="noop">' + ic('bm', 22) + '</button></div>' +
+      '<div class="jtitle">' + j.title + '</div>' +
+      '<div class="jfacts"><div class="jf">PAY<b>' + j.pay + '</b></div><div class="jf">PER DIEM<b>' + (j.per || '&mdash;') + '</b></div><div class="jf">JOB TYPE<b>' + j.type + '</b></div></div>' +
+      '<div class="jfoot"><span class="jsrc s-' + j.src + '">' + srcLabel(j.src) + '</span>' + (st.imported.length ? matchLine(j) : '') + '<span class="jposted">' + j.posted + '</span></div></div>';
+  }
+  function jobsTab() {
+    var keys = ['all', 'ct', 'bf', 'un'], lab = { all: 'All jobs', ct: 'Construction Traveler', bf: 'BuilderFax', un: 'Unmudl' };
+    var list = JOBS.filter(function (j) { return st.jpill === 'all' || j.src === st.jpill; });
+    var h = '<div class="pt" style="border:0;padding-bottom:2px">Jobs</div><div class="pad"><div class="sub" style="font-size:13.5px">Openings from Construction Traveler, BuilderFax and Unmudl in one place.</div></div>';
+    h += '<div class="pills wrap">' + keys.map(function (k) { var n = k === 'all' ? JOBS.length : JOBS.filter(function (j) { return j.src === k; }).length; return '<button class="pill ' + (st.jpill === k ? 'on' : '') + '" data-a="jpill" data-id="' + k + '">' + lab[k] + ' (' + n + ')</button>'; }).join('') + '</div>';
+    h += '<div style="padding:0 16px 24px">' + list.map(jobCard).join('') + '</div>';
+    return '<div class="screen" style="background:#F7F8FA">' + h + '</div>';
   }
   function jobScreen() {
     var j = JOBS.filter(function (x) { return x.id === st.job; })[0];
     var need = st.imported.length ? '<div class="card2"><div style="font-weight:600;margin-bottom:4px">Your credentials for this job</div><div class="sub" style="font-size:13px;margin-bottom:6px">' + metN(j) + ' of ' + j.need.length + ' required credentials verified</div>' +
       j.need.map(function (id) { return '<div class="li"><span style="color:' + (has(id) ? '#12B76A' : '#B54708') + '">' + ic(has(id) ? 'check' : 'warn', 18) + '</span>' + um(id).name + '</div>'; }).join('') +
       (j.pref ? '<div class="li"><span style="color:#B54708">' + ic('warn', 18) + '</span><span>Preferred: ' + j.pref + '. <a data-a="tolearn" style="color:#FD6A3E;font-weight:600;cursor:pointer">Find a course</a></span></div>' : '') + '</div>'
-      : '<div class="match m-no" style="margin:12px 0">' + ic('shield', 18) + 'Import your Unmudl credentials to see your match</div>';
+      : '<div class="match m-no" style="margin:12px 0">' + ic('shield', 18) + 'Connect Unmudl to see your credential match</div>';
     var done = st.applied.indexOf(j.id) > -1;
-    return '<div class="screen"><div class="top"><button class="circ" data-a="back">' + ic('back', 22) + '</button></div><div class="pad"><div class="pav" style="background:#EEE8F3;color:#4E2A6E;width:44px;height:44px;margin-bottom:10px">UN</div><div style="font-size:22px;font-weight:700;color:#1B2133;line-height:1.25">' + j.title + '</div><div class="sub" style="margin-top:4px;font-size:15px">' + j.co + '</div><div class="sub">' + j.loc + '. ' + j.type + ', ' + j.shift + '. ' + j.open + (j.open > 1 ? ' openings' : ' opening') + '</div>' + need +
-      '<div style="font-size:17px;font-weight:600;margin:16px 0 6px;color:#1B2133">About the role</div><div style="font-size:15px;line-height:1.5;color:#4A5068">' + j.about + '</div><div style="height:24px"></div>' +
-      (done ? '<button class="btn" disabled>Opened on Unmudl</button>' : '<button class="btn" data-a="apply">Apply on Unmudl</button>') + '<div style="height:30px"></div></div></div>';
+    return '<div class="screen"><div class="top"><button class="circ" data-a="back">' + ic('back', 22) + '</button><div style="flex:1"></div><span class="jsrc s-' + j.src + '">' + srcLabel(j.src) + '</span></div><div class="pad">' +
+      logoTile(j.id) + '<div style="font-size:22px;font-weight:700;color:#1B2133;line-height:1.25;margin-top:10px">' + j.title + '</div>' +
+      '<div class="sub" style="margin-top:4px;font-size:15px;font-weight:600;color:#30374F">' + j.co + '</div>' +
+      '<div class="sub">' + j.loc + ' &bull; ' + j.mode + ' &bull; ' + j.type + '</div>' +
+      '<div class="jfacts" style="border-top:0;padding-top:0"><div class="jf">PAY<b>' + j.pay + '</b></div><div class="jf">PER DIEM<b>' + (j.per || '&mdash;') + '</b></div><div class="jf">SHIFT<b>' + j.shift + '</b></div><div class="jf">OPENINGS<b>' + j.open + '</b></div></div>' + need +
+      '<div style="font-size:17px;font-weight:600;margin:16px 0 6px;color:#1B2133">About the role</div><div style="font-size:15px;line-height:1.5;color:#4A5068">' + j.about + '</div><div style="height:20px"></div>' +
+      (done ? '<button class="btn" disabled>Application sent</button>' : '<button class="btn" data-a="apply">Apply now</button>') +
+      '<div style="height:10px"></div><button class="btn line" data-a="browse">Browse more jobs on Unmudl</button>' +
+      '<div class="sub" style="font-size:12.5px;margin-top:10px;text-align:center">Applying happens right here in BuilderFax. Nothing else to fill in.</div><div style="height:30px"></div></div></div>';
   }
   function learnScreen() {
     return '<div class="screen"><div class="top"><button class="circ" data-a="back">' + ic('back', 22) + '</button></div><div class="pad"><div style="font-size:22px;font-weight:700;color:#1B2133">' + COURSE.title + '</div></div></div>';
@@ -211,15 +250,18 @@ function mountSteps(steps, jump) {
 
   function sheetHtml() {
     var s = st.sheet; if (!s) return '';
+    var j = st.job ? JOBS.filter(function (x) { return x.id === st.job; })[0] : null;
     var b = '';
     if (s === 'apply') {
-      var j = JOBS.filter(function (x) { return x.id === st.job; })[0];
-      b = '<div class="umlogo" style="margin-bottom:10px">unmudl<i></i></div><h3>Apply to ' + j.co + '</h3><div class="sub" style="margin-bottom:10px">' + j.title + '</div><div class="card2" style="margin-top:0"><div style="font-weight:600;margin-bottom:4px">Sent to Unmudl with your application</div><div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>Contact details (name, email, phone)</div><div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>Profile: skills, education and experience</div></div>' +
-        (st.imported.length ? '<div class="ln" data-a="tglshare" style="border:0"><div class="cb ' + (st.share ? 'on' : '') + '">' + ic('check', 14, '#fff') + '</div><div><div style="font-weight:600;font-size:15px">Include my verified credentials (' + st.imported.length + ')</div><div class="csub">Name, issuer and dates. Credential IDs stay private.</div></div></div>' : '') +
-        '<div class="ln" data-a="tglconsent" style="border:0"><div class="cb ' + (st.consent ? 'on' : '') + '">' + ic('check', 14, '#fff') + '</div><div class="csub" style="margin-top:0">I agree to share this information with Unmudl to apply for this job and have read the Job Applicant Privacy Policy.</div></div>' +
-        '<div style="height:8px"></div><button class="btn" data-a="submit" ' + (st.consent ? '' : 'disabled') + '>Continue to Unmudl</button><div style="height:10px"></div><button class="btn line" data-a="closesheet">Cancel</button>';
+      b = '<h3>Apply to ' + j.co + '</h3><div class="sub" style="margin-bottom:12px">' + j.title + ' &bull; ' + j.loc + '</div><div class="card2" style="margin-top:0"><div style="font-weight:600;margin-bottom:4px">The employer receives</div>' +
+        '<div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>Your BuilderFax work profile: contact details, skills and experience</div>' +
+        (st.imported.length ? '<div class="li"><span style="color:#12B76A">' + ic('check', 18) + '</span>' + st.imported.length + ' verified credentials with name, issuer and dates (IDs stay private)</div>' : '') + '</div>' +
+        '<div class="ln" data-a="tglconsent" style="border:0"><div class="cb ' + (st.consent ? 'on' : '') + '">' + ic('check', 14, '#fff') + '</div><div class="csub" style="margin-top:0">I agree to share my BuilderFax work profile and verified credentials with ' + j.co + ' and have read the Job Applicant Privacy Policy.</div></div>' +
+        '<div style="height:8px"></div><button class="btn" data-a="submit" ' + (st.consent ? '' : 'disabled') + '>Submit application</button><div style="height:10px"></div><button class="btn line" data-a="closesheet">Cancel</button>';
     } else if (s === 'applied') {
-      b = '<div class="center"><div class="bigok">' + ic('check', 32, '#067647') + '</div><h3>Application started on Unmudl</h3><div class="sub" style="margin-bottom:18px">Your BuilderFax work profile and verified credentials were sent to Unmudl. Review and submit your application there and track it in your Unmudl account.</div><button class="btn" data-a="closesheet">Done</button></div>';
+      b = '<div class="center"><div class="bigok">' + ic('check', 32, '#067647') + '</div><h3>Application sent</h3><div class="sub" style="margin-bottom:18px">' + j.co + ' has your application for ' + j.title + '. Your BuilderFax work profile and verified credentials went with it.</div><button class="btn" data-a="closesheet">Done</button><div style="height:10px"></div><button class="btn line" data-a="browse">Browse more jobs on Unmudl</button></div>';
+    } else if (s === 'browse') {
+      b = '<div class="center"><div class="umlogo">unmudl<i></i></div><h3 style="margin-top:14px">Browse more on Unmudl</h3><div class="sub" style="margin-bottom:18px">Unmudl lists every job on the network, including courses that add credentials to your BuilderFax wallet. Your BuilderFax profile comes with you.</div><button class="btn" data-a="dounmudl">Open Unmudl job board</button><div style="height:10px"></div><button class="btn line" data-a="closesheet">Stay in BuilderFax</button></div>';
     } else if (s === 'enroll') {
       b = '<div class="center"><div class="umlogo">unmudl<i></i></div><h3 style="margin-top:14px">Continue on Unmudl</h3><div class="sub" style="margin-bottom:18px">Finish enrollment on Unmudl. When you complete the course, the credential is added to your BuilderFax wallet as verified.</div><button class="btn" data-a="doenroll">Continue to Unmudl</button><div style="height:10px"></div><button class="btn line" data-a="closesheet">Cancel</button></div>';
     }
@@ -229,11 +271,11 @@ function mountSteps(steps, jump) {
     if (!st.drawer) return '';
     var it = function (i, t, a) { return '<div class="di" data-a="' + (a || 'noop') + '">' + ic(i) + '<span>' + t + '</span>' + ic('chev') .replace('<svg', '<svg class="ch"') + '</div>'; };
     return '<div class="scrim" style="z-index:24;align-items:stretch" data-a="closedrawer"></div><div class="drawer"><div class="dh"><span data-a="closedrawer" style="cursor:pointer">' + ic('x', 24) + '</span>Menu</div><div class="dsh"><span style="color:#4A5068">' + ic('share', 24) + '</span><div><b>Share Profile</b><span>Review Share settings before sharing</span></div></div><div class="ds">Account</div>' +
-      it('gear', 'Settings', 'gotoset') + it('team', 'My Organizations') + it('doc', 'Import from Resume') + it('cap', 'Import from Unmudl', 'connect') + it('gift', 'Invite a friend') + it('help', 'Support') +
+      it('gear', 'Settings', 'gotoset') + it('team', 'My Organizations') + it('doc', 'Import from Resume') + it('user', 'Profile', 'goprofile') + it('gift', 'Invite a friend') + it('help', 'Support') +
       '<div class="dft"><div class="av" style="width:44px;height:44px">RM</div><div><b>Ryan Mitchell</b><span>ryan.mitchell@example.com</span></div></div></div>';
   }
   function tabsHtml() {
-    var t = [['cred', 'award', 'Credentials'], ['explore', 'globe', 'Explore'], ['profile', 'user', 'Profile'], ['settings', 'gear', 'Settings']];
+    var t = [['cred', 'award', 'Credentials'], ['explore', 'globe', 'Explore'], ['jobs', 'brief', 'Jobs'], ['settings', 'gear', 'Settings']];
     return '<div class="tabs">' + t.map(function (x) { return '<button class="tab ' + (st.tab === x[0] ? 'on' : '') + '" data-a="tab" data-id="' + x[0] + '">' + ic(x[1]) + x[2] + '</button>'; }).join('') + '</div>';
   }
 
@@ -242,9 +284,9 @@ function mountSteps(steps, jump) {
     if (st.screen === 'detail') { body = credDetail(all().concat(UM).filter(function (c) { return c.id === st.cred; })[0]); tabs = false; }
     else if (st.screen === 'add') { body = addScreen(); tabs = false; }
     else if (st.screen === 'connect') { body = connectScreen(); tabs = false; }
-    else if (st.screen === 'pick') { body = pickScreen(); tabs = false; }
+    else if (st.screen === 'profile') { body = profileTab(); tabs = false; }
     else if (st.screen === 'job') { body = jobScreen(); tabs = false; }
-    else body = st.tab === 'cred' ? credTab() : st.tab === 'explore' ? exploreTab() : st.tab === 'profile' ? profileTab() : settingsTab();
+    else body = st.tab === 'cred' ? credTab() : st.tab === 'explore' ? exploreTab() : st.tab === 'jobs' ? jobsTab() : settingsTab();
     var scroll = app.querySelector('.screen'), top = scroll ? scroll.scrollTop : 0;
     app.innerHTML = body + (tabs ? tabsHtml() : '') + drawerHtml() + sheetHtml() + (st.toast ? '<div class="toast">' + ic('check', 20, '#3DE0A8') + st.toast + '</div>' : '');
     var sc = app.querySelector('.screen'); if (sc && !st.reset) sc.scrollTop = top; st.reset = false;
@@ -265,10 +307,13 @@ function mountSteps(steps, jump) {
       case 'dismiss': e.stopPropagation(); st.banner = false; break;
       case 'cred': st.cred = id; go('detail'); break;
       case 'add': go('add'); break;
-      case 'connect': st.drawer = false; go('connect'); break;
-      case 'pickgo': go('pick'); break;
-      case 'tgl': var i = st.pick.indexOf(id); if (i > -1) st.pick.splice(i, 1); else st.pick.push(id); break;
-      case 'doimport': st.imported = st.pick.slice(); stack = []; st.screen = null; st.tab = 'cred'; st.reset = true; render(); toast(st.imported.length + ' credentials imported from Unmudl'); return;
+      case 'connect': st.drawer = false; st.cconsent = false; go('connect'); break;
+      case 'cctgl': st.cconsent = !st.cconsent; break;
+      case 'doconnect': st.imported = allIds(); st.cconsent = false; stack = []; st.screen = null; st.tab = 'cred'; st.reset = true; render(); toast(UM.length + ' credentials and your Unmudl profile imported'); return;
+      case 'goprofile': st.drawer = false; go('profile'); break;
+      case 'jpill': st.jpill = id; break;
+      case 'browse': st.sheet = 'browse'; break;
+      case 'dounmudl': st.sheet = null; render(); toast('Opening Unmudl. Your BuilderFax profile comes with you.'); return;
       case 'back': back(); break;
       case 'job': st.job = id; go('job'); break;
       case 'apply': st.consent = false; st.share = true; st.sheet = 'apply'; break;
@@ -287,18 +332,19 @@ function mountSteps(steps, jump) {
     }
     render();
   });
-    var STEPS = ['Credentials: import from Unmudl', 'Connect your Unmudl account', 'Choose credentials to import', 'Verified credentials in your wallet', 'Jobs matched to your credentials', 'Job detail and credential match', 'Apply on Unmudl', 'Courses: enroll on Unmudl', 'Settings: connected account'];
+    var STEPS = ['Onboarding: one consent connects Unmudl', 'Credentials arrive already verified', 'Jobs from all three sources', 'Job detail and credential match', 'Apply from BuilderFax', 'Browse more opportunities on Unmudl', 'Courses: enroll on Unmudl', 'Settings: connected account'];
   function allIds() { return UM.map(function (c) { return c.id; }); }
-  function baseState() { st.screen = null; st.tab = 'cred'; st.sheet = null; st.drawer = false; st.job = null; st.cred = null; st.imported = []; st.banner = true; st.applied = []; st.enrolled = false; st.epill = 'all'; st.pill = 'all'; st.consent = false; st.share = true; st.pick = allIds(); st.toast = ''; stack = []; st.reset = true; }
+  function baseState() { st.screen = null; st.tab = 'cred'; st.sheet = null; st.drawer = false; st.job = null; st.cred = null; st.imported = allIds(); st.banner = true; st.applied = []; st.enrolled = false; st.epill = 'all'; st.pill = 'all'; st.jpill = 'all'; st.consent = false; st.cconsent = false; st.share = true; st.toast = ''; stack = []; st.reset = true; }
   function jump(i) {
     baseState();
-    if (i === 1 || i === 2) { stack = [{ screen: null, tab: 'cred' }]; st.screen = i === 1 ? 'connect' : 'pick'; }
-    if (i >= 3) st.imported = allIds();
-    if (i === 4) { st.tab = 'explore'; st.epill = 'job'; }
-    if (i === 5 || i === 6) { st.tab = 'explore'; stack = [{ screen: null, tab: 'explore' }]; st.job = 'kia'; st.screen = 'job'; }
-    if (i === 6) st.sheet = 'apply';
-    if (i === 7) { st.tab = 'explore'; st.epill = 'course'; st.sheet = 'enroll'; }
-    if (i === 8) st.tab = 'settings';
+    if (i === 0) { st.imported = []; stack = [{ screen: null, tab: 'cred' }]; st.screen = 'connect'; st.tab = 'cred'; }
+    if (i === 1) { st.tab = 'cred'; }
+    if (i === 2) { st.tab = 'jobs'; }
+    if (i === 3 || i === 4) { st.tab = 'jobs'; stack = [{ screen: null, tab: 'jobs' }]; st.job = 'ctpipe'; st.screen = 'job'; }
+    if (i === 4) st.sheet = 'apply';
+    if (i === 5) { st.tab = 'jobs'; stack = [{ screen: null, tab: 'jobs' }]; st.job = 'ctpipe'; st.screen = 'job'; st.sheet = 'browse'; }
+    if (i === 6) { st.tab = 'explore'; st.epill = 'course'; st.sheet = 'enroll'; }
+    if (i === 7) st.tab = 'settings';
     render();
   }
   mountSteps(STEPS, jump);
